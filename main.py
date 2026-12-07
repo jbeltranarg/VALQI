@@ -83,7 +83,7 @@ def descargar():
     os.makedirs(CARPETA_DATOS, exist_ok=True)
     tabla.to_csv(CSV_ANUNCIOS, sep=";", index=False, encoding="utf-8-sig")
     pd.DataFrame(barrios).to_csv(CSV_BARRIOS, sep=";", index=False, encoding="utf-8-sig")
-    print(f"  Guardado en {CSV_ANUNCIOS}")
+    print("  Guardado en data/valqi_anuncios.csv")
     return tabla, pd.DataFrame(barrios)
 
 
@@ -94,7 +94,7 @@ def cargar():
         return None, None
     tabla = pd.read_csv(CSV_ANUNCIOS, sep=";", encoding="utf-8-sig")
     barrios = pd.read_csv(CSV_BARRIOS, sep=";", encoding="utf-8-sig")
-    print(f"  Cargados {len(tabla)} anuncios de {CSV_ANUNCIOS}")
+    print(f"  Cargados {len(tabla)} anuncios de data/valqi_anuncios.csv")
     return tabla, barrios
 
 
