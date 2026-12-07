@@ -157,6 +157,13 @@ def homogeneizar(anuncios, barrios):
     # 5. Tipo de vivienda: misma escritura en todos los portales ("Ático" -> "atico")
     df["tipo"] = df["tipo"].apply(normalizar_tipo)
 
+    # 5b. habitaclia pone en la dirección del anuncio el DISTRITO (ciutat-vella, l-eixample...),
+    #     no el barrio: lo movemos a su columna para no confundir el distrito Patraix con el
+    #     barrio Patraix
+    es_habitaclia = df["portal"] == "habitaclia"
+    df.loc[es_habitaclia, "distrito"] = df.loc[es_habitaclia, "barrio"]
+    df.loc[es_habitaclia, "barrio"] = ""
+
     # 6. Barrio y distrito oficiales
     tabla_barrios = pd.DataFrame(barrios)
     tabla_barrios["clave"] = tabla_barrios["barrio"].apply(clave)
